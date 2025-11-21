@@ -1,0 +1,62 @@
+{
+  "Jawa Timur": {
+    "Surabaya": {
+      "Wonokromo": "JTM-SBY-WOK",
+      "Gubeng": "JTM-SBY-GUB",
+      "Genteng": "JTM-SBY-GEN"
+    },
+    "Malang": {
+      "Klojen": "JTM-MLG-KLO",
+      "Blimbing": "JTM-MLG-BLI",
+      "Kedungkandang": "JTM-MLG-KED"
+    }
+  },
+  "Jawa Barat": {
+    "Bandung": {
+      "Cicendo": "JBR-BDG-CIC",
+      "Coblong": "JBR-BDG-COB",
+      "Lengkong": "JBR-BDG-LEN"
+    },
+    "Bogor": {
+      "Cibinong": "JBR-BGR-CIB",
+      "Bojonggede": "JBR-BGR-BOJ",
+      "Gunungsindur": "JBR-BGR-GUN"
+    }
+  },
+  "DKI Jakarta": {
+    "Jakarta Pusat": {
+      "Gambir": "DKI-JKT-GAM",
+      "Menteng": "DKI-JKT-MEN",
+      "Tanah Abang": "DKI-JKT-TAN"
+    },
+    "Jakarta Selatan": {
+      "Kebayoran Baru": "DKI-JKT-KBB",
+      "Mampang Prapatan": "DKI-JKT-MAP",
+      "Pasar Minggu": "DKI-JKT-PAM"
+    }
+  },
+  "Jawa Tengah": {
+    "Semarang": {
+      "Semarang Tengah": "JTG-SMG-STG",
+      "Semarang Selatan": "JTG-SMG-SSL",
+      "Candisari": "JTG-SMG-CAN"
+    },
+    "Solo": {
+      "Laweyan": "JTG-SLO-LAW",
+      "Pasar Kliwon": "JTG-SLO-PSK",
+      "Jebres": "JTG-SLO-JEB"
+    }
+  },
+  "Bali": {
+    "Denpasar": {
+      "Denpasar Selatan": "BLI-DPS-SEL",
+      "Denpasar Barat": "BLI-DPS-BAR",
+      "Denpasar Timur": "BLI-DPS-TIM"
+    },
+    "Tabanan": {
+      "Tabanan": "BLI-TBN-TBN",
+      "Kediri": "BLI-TBN-KED",
+      "Kerambitan": "BLI-TBN-KER"
+    }
+  }
+}
