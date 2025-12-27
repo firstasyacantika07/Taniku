@@ -1,0 +1,133 @@
+:root {
+  --color-primary: #385B35;           /* Hijau Tua */
+  --color-primary-dark: #2a4128;      /* Hijau Tua Gelap */
+  --color-secondary: #ffffff;         /* Putih */
+  --color-background: #f7f7f7;        /* Abu-abu Terang */
+  --color-text: #333333;              /* Abu Gelap */
+  --color-shadow: rgba(0, 0, 0, 0.15);/* Bayangan Halus */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: var(--color-background);
+}
+
+.login-box {
+  background-color: var(--color-secondary);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px var(--color-shadow);
+  max-width: 400px;
+  width: 100%;
+  border: 1px solid #ddd;
+  box-sizing: border-box;
+}
+
+.logo-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.logo-header h1 {
+  font-size: 2.2em;
+  color: var(--color-primary);
+  margin: 0;
+  font-weight: 800;
+}
+
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--color-text);
+  font-size: 0.9em;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 1em;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(56, 91, 53, 0.2);
+}
+
+.login-button {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 1.1em;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(56, 91, 53, 0.3);
+  transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.login-button:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(56, 91, 53, 0.4);
+}
+
+.login-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(56, 91, 53, 0.3);
+}
+
+.footer-links {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 0.85em;
+  color: #999;
+}
+
+.footer-links a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s;
+  padding: 0 5px;
+}
+
+.footer-links a:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+.footer-links span {
+  color: #ccc;
+}

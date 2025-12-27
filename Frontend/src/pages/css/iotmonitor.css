@@ -1,0 +1,300 @@
+/* ============================================================
+   LAYOUT SYNC (Agar tidak tertutup Sidebar)
+   ============================================================ */
+
+/* Pastikan layout utama menggunakan flexbox */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f8fafc; /* Warna background dashboard modern */
+}
+
+/* Pastikan konten utama mengambil sisa ruang setelah sidebar */
+.admin-content {
+    flex: 1;
+    overflow-x: hidden;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+
+/* Container utama untuk memberi jarak aman dari tepi */
+.premium-container {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ============================================================
+   IOT MONITOR SPECIFIC STYLING
+   ============================================================ */
+
+/* Header & Live Indicator */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.header-text h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0;
+}
+
+.header-text p {
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.live-indicator {
+    background: white;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.blink-dot {
+    width: 10px;
+    height: 10px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: blinker 1.5s linear infinite;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+}
+
+@keyframes blinker {
+    50% { opacity: 0; }
+}
+
+/* Grid System */
+.iot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+}
+
+/* Card Styling */
+.iot-card-premium {
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                box-shadow 0.3s ease, 
+                border-color 0.3s ease;
+}
+
+.iot-card-premium:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05);
+    border-color: #10b981;
+}
+
+.iot-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.field-id {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: #94a3b8;
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.owner-info h3 {
+    margin: 8px 0 4px 0;
+    font-size: 1.25rem;
+    color: #1e293b;
+    font-weight: 800;
+}
+
+.location-text {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Pump Status Badge */
+.pump-badge {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+}
+
+.pump-badge.on {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+}
+
+.pump-badge.off {
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+}
+
+/* Sensor Boxes */
+.sensor-stats-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.sensor-box {
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid transparent;
+}
+
+.s-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 10px;
+}
+
+.s-value-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.s-icon {
+    font-size: 1.4rem;
+}
+
+.s-value {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+/* Ph Status Colors */
+.ph-box {
+    grid-column: span 2; /* Box pH dibuat lebih lebar */
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ph-box.optimal { background: #f0fdf4; border-color: #dcfce7; }
+.ph-box.asam { background: #fff1f2; border-color: #ffe4e6; }
+.ph-box.basa { background: #eff6ff; border-color: #dbeafe; }
+
+.ph-badge-label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.optimal .ph-badge-label { background: #22c55e; color: white; }
+.asam .ph-badge-label { background: #e11d48; color: white; }
+.basa .ph-badge-label { background: #3b82f6; color: white; }
+
+/* Control Buttons */
+.iot-card-footer {
+    border-top: 1px solid #f1f5f9;
+    padding-top: 20px;
+}
+
+.btn-pump-control {
+    width: 100%;
+    padding: 14px;
+    border-radius: 16px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-pump-control.start {
+    background: #1e293b;
+    color: white;
+}
+
+.btn-pump-control.start:hover {
+    background: #334155;
+    transform: scale(1.02);
+}
+
+.btn-pump-control.stop {
+    background: #fff1f2;
+    color: #e11d48;
+    border: 1px solid #ffe4e6;
+}
+
+.btn-pump-control.stop:hover {
+    background: #ffe4e6;
+    transform: scale(1.02);
+}
+
+/* Animation for entering page */
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .iot-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .premium-container {
+        padding: 1rem;
+        margin-top: 60px; /* Memberi ruang jika ada navbar mobile */
+    }
+    
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .iot-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sensor-stats-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .ph-box {
+        grid-column: span 1;
+    }
+}

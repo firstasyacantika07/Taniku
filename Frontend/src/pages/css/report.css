@@ -1,0 +1,130 @@
+/* === HEADER LAPORAN === */
+.report-header h1 {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-primary-dark, #2a4128);
+  font-size: 1.6em;
+}
+
+.report-header p {
+  color: #666;
+  margin-top: 8px;
+  font-size: 0.95em;
+}
+
+/* === KONTAINER TABEL === */
+.report-table-container {
+  background-color: var(--color-card-bg, #fff);
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  overflow-x: auto;
+  padding: 25px;
+  margin-top: 20px;
+  border: 1px solid #e5e5e5;
+}
+
+/* === TABEL === */
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+  color: var(--color-text-dark, #333);
+}
+
+.report-table th {
+  background-color: var(--color-primary-dark, #2a4128);
+  color: #fff;
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.report-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+/* Warna sel ganjil & efek hover */
+.report-table tbody tr:nth-child(odd) {
+  background-color: #fafafa;
+}
+
+.report-table tbody tr:hover {
+  background-color: #f3f7f3;
+  transition: background-color 0.3s ease;
+}
+
+/* === STATUS TAG === */
+.status-tag {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85em;
+  text-transform: capitalize;
+}
+
+.status-tag.done {
+  background-color: #3cb371;
+  color: #fff;
+}
+
+.status-tag.process {
+  background-color: #e5b100;
+  color: #fff;
+}
+
+.status-tag.pending {
+  background-color: #f08a24;
+  color: #fff;
+}
+
+/* === TOMBOL DOWNLOAD === */
+.btn-download {
+  background-color: var(--color-primary, #385B35);
+  color: #fff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9em;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-download:hover {
+  background-color: var(--color-primary-dark, #2a4128);
+  transform: scale(1.03);
+}
+
+/* === TIDAK ADA DATA === */
+.no-data {
+  text-align: center;
+  padding: 25px;
+  color: #999;
+  font-style: italic;
+  border-top: 1px solid #eee;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .report-table-container {
+    padding: 15px;
+  }
+
+  .report-table th,
+  .report-table td {
+    padding: 10px 12px;
+    font-size: 0.85em;
+  }
+
+  .btn-download {
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+  }
+}

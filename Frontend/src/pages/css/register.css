@@ -1,0 +1,118 @@
+
+:root {
+    --color-primary: #385B35; /* Hijau TaniKu */
+    --color-text: #333;
+    --color-card-bg: #fff;
+}
+
+.register-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    padding: 20px 0; 
+}
+
+/* Kotak Register */
+.register-box {
+    background-color: var(--color-card-bg);
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 450px; 
+    text-align: center;
+}
+
+/* Header Logo dan Judul */
+.logo-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.register-logo {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+}
+
+.register-box h1 {
+    color: var(--color-primary);
+    font-size: 2em;
+    margin: 0;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Form Styling */
+.input-group {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--color-text);
+    font-size: 0.9em;
+}
+
+.register-form input[type="text"],
+.register-form input[type="email"],
+.register-form input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box; 
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.register-form input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 5px rgba(56, 91, 53, 0.5);
+}
+
+/* Tombol Register */
+.register-button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 20px;
+}
+
+.register-button:hover {
+    background-color: #2a4128; 
+}
+
+/* Link Bantuan dan Pendaftaran */
+.footer-links {
+    margin-top: 25px;
+    font-size: 0.9em;
+}
+
+.footer-links a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: text-decoration 0.3s;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,142 @@
+/* Container Scoped */
+.kelola-cuaca-container {
+    padding: 30px;
+}
+
+.kelola-cuaca-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.kelola-cuaca-header h1 {
+    font-size: 1.6rem;
+    color: #1e293b;
+    margin: 0;
+}
+
+.kelola-cuaca-header p {
+    color: #64748b;
+    margin: 5px 0 0 0;
+}
+
+/* Button Sync */
+.btn-sync {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-sync:hover:not(:disabled) {
+    background: #059669;
+}
+
+.btn-sync.syncing {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Table Style */
+.table-responsive-wrapper {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.weather-table-premium {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.weather-table-premium th {
+    background: #f8fafc;
+    padding: 15px 20px;
+    font-size: 0.85rem;
+    color: #64748b;
+    text-transform: uppercase;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.weather-table-premium td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+/* Col Wilayah */
+.col-wilayah strong {
+    font-size: 1.1rem;
+    color: #334155;
+}
+
+/* Badge Status */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.status-badge.on { background: #dcfce7; color: #15803d; }
+.status-badge.off { background: #fee2e2; color: #b91c1c; }
+
+/* Forecast Mini List */
+.forecast-mini-list {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.forecast-mini-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f8fafc;
+    padding: 8px;
+    border-radius: 8px;
+    min-width: 70px;
+    border: 1px solid #f1f5f9;
+}
+
+.mini-date {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #94a3b8;
+}
+
+.forecast-mini-item img {
+    width: 35px;
+    height: 35px;
+}
+
+.mini-temp {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+/* Error Banner */
+.error-banner {
+    background: #fff1f2;
+    color: #e11d48;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #ffe4e6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .forecast-mini-list {
+        overflow-x: auto;
+    }
+}

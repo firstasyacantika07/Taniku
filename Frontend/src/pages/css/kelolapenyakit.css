@@ -1,0 +1,422 @@
+:root {
+    --color-primary: #385B35; 
+    --color-primary-dark: #2a4128;
+    --color-text-dark: #333;
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* --- KONTROL PENCARIAN DAN AKSI --- */
+.disease-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Supaya tetap rapi di layar kecil */
+    margin-bottom: 25px;
+    padding: 15px;
+    background-color: var(--color-card-bg);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px var(--shadow);
+    gap: 10px;
+}
+
+.disease-controls .search-input {
+    padding: 10px;
+    width: 320px;
+    border: 1px solid #ccc;
+    border-radius: 6mm; 
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.disease-controls .search-input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+}
+
+/* --- TABEL PENYAKIT & HAMA --- */
+.disease-table-container { 
+    overflow-x: auto; 
+    background-color: var(--color-card-bg);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.disease-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95em;
+    color: var(--color-text-dark);
+}
+
+.disease-table th, .disease-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+.disease-table th {
+    background-color: var(--color-primary-dark);
+    color: white;
+    font-weight: 600;
+}
+
+.disease-table tbody tr:hover {
+    background-color: #f1f8f3;
+}
+
+/* Pengaturan Lebar Kolom */
+.disease-table td:nth-child(1) { width: 5%; }   /* ID */
+.disease-table td:nth-child(2) { width: 15%; }  /* Nama */
+.disease-table td:nth-child(3) { width: 10%; }  /* Tipe */
+.disease-table td:nth-child(4) { width: 12%; }  /* Target */
+.disease-table td:nth-child(5) { width: 35%; }  /* Solusi */
+.disease-table td:nth-child(6) { width: 10%; }  /* Update */
+.disease-table td:nth-child(7) { width: 13%; }  /* Aksi */
+
+/* --- ISI SEL & LABEL --- */
+.solution-cell {
+    white-space: normal;
+    font-size: 0.9em;
+    color: #555;
+    line-height: 1.4;
+}
+
+.type-tag {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.8em;
+    text-transform: capitalize;
+}
+
+/* Warna untuk Tipe Penyakit */
+.type-tag.jamur { background-color: #ffe0b2; color: #ff9800; }
+.type-tag.virus { background-color: #ef9a9a; color: #f44336; }
+.type-tag.bakteri { background-color: #c8e6c9; color: #4caf50; }
+.type-tag.hama { background-color: #bbdefb; color: #2196f3; }
+
+/* Tombol Aksi */
+.action-buttons button {
+    margin-right: 5px;
+    padding: 6px 10px;
+    font-size: 0.85em;
+    border: none;
+    border-radius: 6mm;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #fff;
+}
+
+.action-buttons .btn-edit { background-color: #28a745; }
+.action-buttons .btn-delete { background-color: #dc3545; }
+.action-buttons .btn-edit:hover { background-color: #218838; }
+.action-buttons .btn-delete:hover { background-color: #b52b2b; }
+
+/* --- MODAL TAMBAH / EDIT DATA --- */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h2 {
+    color: var(--color-primary);
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+}
+
+.modal-content label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--color-text-dark);
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 0.95em;
+}
+
+.modal-content textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.modal-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.modal-actions button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6mm;
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+}
+
+.modal-actions .btn-save { background-color: var(--color-primary); }
+.modal-actions .btn-cancel { background-color: #ccc; color: #333; }
+
+/* --- RESPONSIVE MODE --- */
+@media (max-width: 900px) {
+    .disease-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .disease-controls .search-input {
+        width: 100%;
+    }
+
+    .disease-table thead {
+        display: none;
+    }
+
+    .disease-table,
+    .disease-table tbody,
+    .disease-table tr,
+    .disease-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .disease-table tr {
+        margin-bottom: 15px;
+        background-color: var(--color-card-bg);
+        border-radius: 10px;
+        box-shadow: 0 2px 6px var(--shadow);
+        padding: 10px;
+    }
+
+    .disease-table td {
+        padding: 10px;
+        text-align: right;
+        position: relative;
+    }
+
+    .disease-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        font-weight: 600;
+        color: #888;
+    }
+
+    .action-buttons {
+        text-align: center;
+    }
+
+    .action-buttons button {
+        margin: 5px;
+    }
+}
+
+/* Layout & Container */
+.content-container {
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header-title h1 {
+    font-size: 1.8rem;
+    color: #2e7d32;
+    margin: 0;
+}
+
+.header-title p {
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Table Styling */
+.table-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.table-actions {
+    padding: 20px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+}
+
+.search-box {
+    position: relative;
+    max-width: 400px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-box input:focus { border-color: #2e7d32; box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1); }
+
+.search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #999; }
+
+.modern-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.modern-table th {
+    background: #f8f9fa;
+    padding: 15px 20px;
+    text-align: left;
+    font-size: 0.9rem;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.modern-table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #f1f1f1;
+    vertical-align: top;
+}
+
+/* Badges & Tags */
+.id-badge { color: #999; font-weight: bold; }
+.disease-name { display: block; font-weight: 600; color: #333; font-size: 1.05rem; }
+.update-date { font-size: 0.75rem; color: #999; }
+
+.badge-type {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-type.jamur { background: #e3f2fd; color: #1976d2; }
+.badge-type.virus { background: #fce4ec; color: #c2185b; }
+.badge-type.bakteri { background: #fff3e0; color: #ef6c00; }
+.badge-type.hama { background: #ede7f6; color: #5e35b1; }
+
+.target-tag {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+}
+
+.solution-text {
+    max-width: 300px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #555;
+}
+
+/* Buttons */
+.btn-add {
+    background: #2e7d32;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-add:hover { background: #1b5e20; transform: translateY(-2px); }
+
+.action-btns { display: flex; gap: 10px; }
+.btn-icon {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-icon:hover { background: #eee; }
+.btn-icon.delete:hover { background: #fee; border-color: #f88; }
+
+/* Modal Styling */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    backdrop-filter: blur(4px);
+}
+
+.modal-card {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 20px;
+    padding: 30px;
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #444; }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-cancel { padding: 12px 25px; border: none; background: #eee; border-radius: 8px; cursor: pointer; }
+.btn-submit { padding: 12px 25px; border: none; background: #2e7d32; color: white; border-radius: 8px; cursor: pointer; }
